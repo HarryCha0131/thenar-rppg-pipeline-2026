@@ -8,3 +8,20 @@ wheels/
 
 # Virtual environments
 .venv
+
+# OS / editor
+.DS_Store
+.cache/
+.ruff_cache/
+.mplconfig/
+
+# Data & outputs
+rec/
+data/raw/
+data/processed/
+outputs/
+legacy/
+data/*.csv
+
+# Models and assets (keep placeholders as needed)
+models/*.task
