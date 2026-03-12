@@ -1,54 +1,60 @@
-# RGB+NIR 手部 rPPG 心率估測（展示型精簡）
+# RGB+NIR Thenar rPPG Heart Rate Estimation
 
-本專案公開 RGB+NIR 手部 rPPG 心率估測的核心流程與評估框架，提供可重現的資料格式說明、模組化演算法與指標計算腳本，並包含示範輸入/輸出格式。
+[English](README.md) | [繁體中文](README-zh-TW.md)
 
-## 專案重點
-- 模組化流程：讀取資料 → ROI 追蹤 → rPPG 心率估測 → 評估指標
-- 三種方法：RGB-only、NIR-only、RGB+NIR 融合（ICA）
-- 輸出標準化：視窗層級 HR 與統計摘要
+This repository shares a streamlined RGB+NIR hand rPPG pipeline for heart rate estimation on the thenar region. It includes a reproducible session format, modular processing code, evaluation scripts, and example input/output conventions for a compact research demo workflow.
 
-## 目錄結構
-- `src/`：核心模組
-- `scripts/`：執行入口
-- `data/`：資料（不放大型檔）
-- `assets/`：示意圖與範例輸出
-- `docs/`：資料格式與指標定義
-- `notebooks/`：研究用筆記本
-- `legacy/`：歷史腳本（非展示流程）
+## Highlights
+- Modular pipeline: session loading -> ROI tracking -> rPPG heart rate estimation -> metric evaluation
+- Three methods: RGB-only, NIR-only, and RGB+NIR fusion via ICA
+- Standardized outputs: window-level HR estimates and per-method summary statistics
 
-## 環境需求
+## Repository Layout
+- `src/`: core modules for I/O, signal processing, metrics, and the pipeline
+- `scripts/`: runnable entry points for the demo pipeline and metric calculation
+- `data/`: lightweight sample data and derived artifacts only
+- `docs/`: data format notes and metric definitions
+- `notebooks/`: compact research walkthroughs and experiment notes
+- `legacy/`: historical scripts kept outside the main demo path
+- `rec/`: local recording sessions, typically kept out of version control
+- `huggingface-dataset/`: sanitized non-raw dataset workspace prepared for public release
+
+## Requirements
 - Python 3.11+
-- 套件：mediapipe、opencv-python、numpy 等（見 `pyproject.toml`）
+- Dependencies managed with `uv`; see `pyproject.toml` for the current package list
 
-## 安裝
+## Setup
 ```bash
 uv venv
 source .venv/bin/activate
 uv sync
 ```
 
-## 資料格式
-請參考 `docs/data_format.md`。
+## Data Format
+See `docs/data_format.md` for the expected session layout.
 
-## 執行方式
-### 1) 跑完整流程
+## Usage
+### 1) Run the full pipeline
 ```bash
 python scripts/run_pipeline.py --session rec/session_YYYYMMDD_HHMMSS --output outputs
 ```
 
-若不指定 `--session`，會自動抓 `rec/` 下最新 session。
+If `--session` is omitted, the pipeline automatically selects the latest session under `rec/`.
 
-### 2) 計算指標（MAE/RMSE）
+### 2) Compute metrics (for example, MAE / RMSE)
 ```bash
 python scripts/run_metrics.py --pred outputs/session_YYYYMMDD_HHMMSS/fusion_metrics.csv --gt data/sample/gt_hr.csv
 ```
 
-## 輸出格式
-- `*_metrics.csv`：視窗層級 HR/品質指標
-- `summary.csv`：每個方法的統計摘要
+## Outputs
+- `*_metrics.csv`: window-level HR and signal quality metrics
+- `summary.csv`: aggregated statistics for each method
 
-## 指標定義
-請參考 `docs/metrics.md`。
+## Notes on Documentation Language
+The root README is available in English, but some supporting documents such as `docs/data_format.md`, `docs/metrics.md`, and `notebooks/README.md` are still written in Traditional Chinese.
 
-## Issue / Discussion
-歡迎透過 GitHub Issue 與 Discussion 交流想法或回報問題。
+## Metric Definitions
+See `docs/metrics.md` for the current metric definitions.
+
+## Issues and Discussions
+Feel free to use GitHub Issues or Discussions to report problems, ask questions, or share ideas.
