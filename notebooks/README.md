@@ -1,21 +1,23 @@
-# 實驗流程（精簡版）
+# Experiment Workflow (Condensed)
 
-本頁整理展示型的實驗流程，保留關鍵步驟與代表性圖例，方便快速理解與重現。
+[English](README.md) | [繁體中文](README-zh-TW.md)
 
-## 1. 整體流程
-核心流程：資料讀取 → ROI 追蹤 → rPPG 訊號萃取 → 頻域估測 → 指標評估。
+This page summarizes the demo-oriented experiment flow and keeps only the key steps and representative analysis angles needed for quick understanding and reproduction.
 
-## 2. ROI 追蹤
-以 thenar 區域為主，使用手部 landmark 估 ROI，並做平滑追蹤。
+## 1. End-to-End Flow
+Core flow: data loading -> ROI tracking -> rPPG signal extraction -> frequency-domain estimation -> metric evaluation.
 
-## 3. 時域訊號
-先觀察原始訊號，再做 detrend + band-pass，確認週期性是否合理。
+## 2. ROI Tracking
+The workflow focuses on the thenar region and uses hand landmarks to estimate and smooth the ROI across frames.
 
-## 4. 頻域分析（Welch PSD）
-以 Welch PSD 找心率主峰，並比較 RGB vs RGB+NIR。
+## 3. Time-Domain Signals
+The signal is first inspected in its raw form and then processed with detrending and band-pass filtering to verify that the periodic component is reasonable.
 
-## 5. ECG 對齊與評估
-將 ECG 參考與 rPPG 視窗對齊，計算 MAE/RMSE 等指標。
+## 4. Frequency Analysis (Welch PSD)
+Welch PSD is used to locate the dominant heart-rate peak and to compare RGB-only results against RGB+NIR fusion.
 
-## 6. 輸出與重現
-完整流程請使用 `scripts/run_pipeline.py` 與 `scripts/run_metrics.py`。
+## 5. ECG Alignment and Evaluation
+The ECG reference is aligned with the rPPG windows to compute metrics such as MAE and RMSE.
+
+## 6. Outputs and Reproducibility
+Use `scripts/run_pipeline.py` and `scripts/run_metrics.py` for the reproducible demo workflow.
