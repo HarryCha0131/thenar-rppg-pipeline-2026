@@ -31,7 +31,7 @@ uv sync
 ```
 
 ## 資料格式
-請參考 `docs/data_format.md`。
+請參考 `docs/data_format-zh-TW.md`。
 
 ## 執行方式
 ### 1) 跑完整流程
@@ -51,7 +51,10 @@ python scripts/run_metrics.py --pred outputs/session_YYYYMMDD_HHMMSS/fusion_metr
 - `summary.csv`：每個方法的統計摘要
 
 ## 指標定義
-請參考 `docs/metrics.md`。
+請參考 `docs/metrics-zh-TW.md`。
+
+## 文件語言
+核心文件目前已提供英文與繁體中文版本；每份對應文件的開頭都可以直接切換語言。
 
 ## Issue / Discussion
 歡迎透過 GitHub Issue 與 Discussion 交流想法或回報問題。

@@ -50,8 +50,8 @@ python scripts/run_metrics.py --pred outputs/session_YYYYMMDD_HHMMSS/fusion_metr
 - `*_metrics.csv`: window-level HR and signal quality metrics
 - `summary.csv`: aggregated statistics for each method
 
-## Notes on Documentation Language
-The root README is available in English, but some supporting documents such as `docs/data_format.md`, `docs/metrics.md`, and `notebooks/README.md` are still written in Traditional Chinese.
+## Documentation Languages
+The core project documentation is now available in both English and Traditional Chinese. Each translated file includes a language switch link at the top.
 
 ## Metric Definitions
 See `docs/metrics.md` for the current metric definitions.
