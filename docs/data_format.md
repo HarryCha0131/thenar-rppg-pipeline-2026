@@ -1,8 +1,10 @@
-# 資料格式說明
+# Data Format
 
-本專案預期的 session 目錄結構如下：
+[English](data_format.md) | [繁體中文](data_format-zh-TW.md)
 
-```
+This project expects each recording session to follow the directory layout below:
+
+```text
 rec/
   session_YYYYMMDD_HHMMSS/
     meta.json
@@ -12,7 +14,8 @@ rec/
 ```
 
 ## meta.json
-範例欄位：
+Example field:
+
 ```json
 {
   "target_fps": 30
@@ -20,16 +23,17 @@ rec/
 ```
 
 ## timestamps.csv
-必要欄位：
-- `frame_idx`：影格序號（對應檔名）
-- `t_sec`：時間（秒）
+Required columns:
+- `frame_idx`: frame index matching the saved frame file name
+- `t_sec`: elapsed time in seconds
 
-可選欄位：
-- `ok_rgb`：RGB 是否可用（1/0）
-- `ok_nir`：NIR 是否可用（1/0）
+Optional columns:
+- `ok_rgb`: whether the RGB frame is available (`1` or `0`)
+- `ok_nir`: whether the NIR frame is available (`1` or `0`)
 
-範例：
-```
+Example:
+
+```text
 frame_idx,t_sec,ok_rgb,ok_nir
 1,0.033,1,1
 2,0.066,1,1
